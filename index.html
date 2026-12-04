@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
+    <title>VENGER: The Last Secret</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="overlay"></div>
+
+    <main id="game">
+        <!-- DEVICE SELECTION -->
+        <section id="device-select" class="screen active">
+            <div class="device-panel">
+                <p class="top-label">WELCOME TO</p>
+                <h1>VENGER</h1>
+                <p class="subtitle">THE LAST SECRET</p>
+                <p class="device-description">Choose your device</p>
+                <div class="device-buttons">
+                    <button onclick="chooseDevice('computer')">COMPUTER</button>
+                    <button onclick="chooseDevice('phone')">PHONE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN MENU -->
+        <section id="menu" class="screen">
+            <div class="menu-content">
+                <p class="top-label">A MYSTERY INVESTIGATION GAME</p>
+                <h1>VENGER</h1>
+                <p class="subtitle">THE LAST SECRET</p>
+                <div class="menu-buttons">
+                    <button onclick="startGame()">NEW GAME</button>
+                    <button id="continue-button" class="hidden" onclick="continueStory()">CONTINUE STORY</button>
+                    <button onclick="openSaveMenu()">SAVE / LOAD</button>
+                    <button onclick="openChapters()">CHAPTERS</button>
+                    <button onclick="openSecretFiles()">SECRET FILES</button>
+                    <button onclick="openEvidenceBoard()">EVIDENCE BOARD</button>
+                    <button onclick="openSettings()">SETTINGS</button>
+                </div>
+                <p class="menu-footer">SOME SECRETS SHOULD NEVER BE FOUND.</p>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="screen">
+            <div class="panel settings-panel">
+                <p class="top-label">VENGER</p>
+                <h2>SETTINGS</h2>
+                <p class="muted">Investigation controls</p>
+                <p>Click or tap objects to examine them.</p>
+                <p>Collect evidence, connect clues and unlock secret files.</p>
+                <div class="setting-row">
+                    <span>Story text size</span>
+                    <button class="small-button" onclick="changeTextSize()">CHANGE</button>
+                </div>
+                <button onclick="showScreen('menu')">BACK</button>
+            </div>
+        </section>
+
+        <!-- STORY -->
+        <section id="story" class="screen">
+            <div class="story-content">
+                <p id="chapter" class="chapter">PROLOGUE</p>
+                <h2 id="story-title">THE UNKNOWN LETTER</h2>
+                <div class="story-box"><p id="story-text"></p></div>
+                <div class="story-actions">
+                    <button id="story-next" onclick="nextScene()">CONTINUE</button>
+                    <button class="secondary-button" onclick="showScreen('menu')">MAIN MENU</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERVIEW -->
+        <section id="interview" class="screen">
+            <div class="panel interview-panel">
+                <p id="interview-chapter" class="chapter">CASE 01 — THE SILENT WITNESS</p>
+                <h2 id="interview-title">INTERROGATION</h2>
+                <p id="interview-location" class="muted">Location: Cluj-Napoca</p>
+                <div class="dialogue-box">
+                    <h3 id="speaker">CLAUDIA</h3>
+                    <p id="dialogue"></p>
+                </div>
+                <div id="choices" class="choices"></div>
+                <button id="interview-finish" class="hidden" onclick="beginInvestigation()">BEGIN INVESTIGATION</button>
+            </div>
+        </section>
+
+        <!-- EXPLORATION -->
+        <section id="exploration" class="screen">
+            <div class="explore-panel">
+                <div class="explore-header">
+                    <div>
+                        <p id="case-label" class="chapter">CASE 01</p>
+                        <h2 id="case-title">THE SILENT WITNESS</h2>
+                        <p id="case-location" class="muted">Adrian Varga's mansion — Cluj-Napoca</p>
+                    </div>
+                    <div class="evidence-counter">EVIDENCE<strong id="evidence-count">0 / 10</strong></div>
+                </div>
+                <p id="investigation-instruction" class="instruction">Choose a room. Examine objects carefully and collect every clue.</p>
+                <div id="room-grid" class="room-grid"></div>
+                <div id="room-details" class="room-details hidden">
+                    <div class="room-heading">
+                        <div>
+                            <p class="chapter">LOCATION</p>
+                            <h3 id="room-title">ENTRANCE HALL</h3>
+                        </div>
+                        <button class="small-button" onclick="closeRoom()">BACK TO ROOMS</button>
+                    </div>
+                    <p id="room-text" class="room-description"></p>
+                    <div id="room-clues" class="clue-list"></div>
+                </div>
+                <div class="explore-bottom">
+                    <button class="secondary-button" onclick="toggleJournal()">EVIDENCE JOURNAL</button>
+                    <button class="secondary-button" onclick="openEvidenceBoard()">EVIDENCE BOARD</button>
+                    <button class="secondary-button" onclick="openSecretFiles()">SECRET FILES</button>
+                    <button class="secondary-button" onclick="openSaveMenu()">SAVE GAME</button>
+                    <button class="secondary-button" onclick="showScreen('menu')">MAIN MENU</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTERS -->
+        <section id="chapters" class="screen">
+            <div class="panel large-panel">
+                <p class="top-label">STORY PROGRESS</p>
+                <h2>CHAPTERS</h2>
+                <p class="muted">The complete investigation is designed for approximately two hours of play.</p>
+                <div id="chapter-list" class="chapter-list"></div>
+                <button onclick="showScreen('menu')">BACK TO MENU</button>
+            </div>
+        </section>
+
+        <!-- SECRET FILES -->
+        <section id="secret-files" class="screen">
+            <div class="panel large-panel">
+                <p class="top-label">CLASSIFIED INFORMATION</p>
+                <h2>SECRET FILES</h2>
+                <p class="muted">Documents unlock as Claudia discovers important evidence.</p>
+                <div id="secret-file-list" class="file-grid"></div>
+                <button onclick="showScreen('menu')">BACK TO MENU</button>
+            </div>
+        </section>
+
+        <!-- EVIDENCE BOARD -->
+        <section id="evidence-board" class="screen">
+            <div class="panel large-panel">
+                <p class="top-label">CONNECT THE CLUES</p>
+                <h2>EVIDENCE BOARD</h2>
+                <p class="muted">Select two collected clues and look for a connection.</p>
+                <div id="evidence-board-list" class="evidence-board-grid"></div>
+                <div class="connection-box">
+                    <p class="chapter">SELECTED EVIDENCE</p>
+                    <p id="selected-evidence">No clues selected.</p>
+                    <button onclick="connectEvidence()">CONNECT EVIDENCE</button>
+                </div>
+                <h3 class="subheading">DISCOVERED CONNECTIONS</h3>
+                <div id="discovered-connections" class="connections-list"></div>
+                <div class="bottom-actions">
+                    <button onclick="openSaveMenu()">SAVE GAME</button>
+                    <button class="secondary-button" onclick="showScreen('menu')">BACK TO MENU</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAVE / LOAD -->
+        <section id="save-menu" class="screen">
+            <div class="panel large-panel">
+                <p class="top-label">GAME DATA</p>
+                <h2>SAVE / LOAD GAME</h2>
+                <p class="muted">Choose one of three manual save slots. Autosave is also enabled.</p>
+                <div id="save-slots" class="save-slots"></div>
+                <p id="autosave-status" class="muted save-status">AUTOSAVE READY</p>
+                <button onclick="showScreen('menu')">BACK TO MENU</button>
+            </div>
+        </section>
+
+        <!-- OBJECT EXAMINATION -->
+        <div id="examination" class="exam-overlay hidden">
+            <div class="exam-window">
+                <div class="exam-header">
+                    <div>
+                        <p class="chapter">OBJECT EXAMINATION</p>
+                        <h2 id="exam-title">OBJECT</h2>
+                    </div>
+                    <button class="close-button" onclick="closeExamination()">×</button>
+                </div>
+                <div class="exam-content">
+                    <div class="object-visual" id="object-visual">
+                        <span id="object-symbol">?</span>
+                    </div>
+                    <div class="exam-information">
+                        <p id="exam-description"></p>
+                        <p id="exam-detail" class="exam-detail"></p>
+                        <div id="hidden-detail" class="hidden-detail hidden"></div>
+                        <div class="exam-controls">
+                            <button class="small-button" onclick="rotateObject()">ROTATE</button>
+                            <button class="small-button" onclick="zoomObject()">ZOOM</button>
+                            <button class="small-button" id="reveal-button" onclick="revealDetail()">SEARCH FOR DETAILS</button>
+                        </div>
+                        <button id="collect-button" onclick="collectClue()">COLLECT EVIDENCE</button>
+                        <p id="collected-message" class="muted hidden">Evidence already collected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOURNAL -->
+        <div id="journal" class="exam-overlay hidden">
+            <div class="exam-window journal-window">
+                <div class="exam-header">
+                    <div>
+                        <p class="chapter">CLAUDIA'S NOTES</p>
+                        <h2>EVIDENCE JOURNAL</h2>
+                    </div>
+                    <button class="close-button" onclick="toggleJournal()">×</button>
+                </div>
+                <p id="journal-count" class="muted">Collected evidence: 0</p>
+                <div id="journal-list" class="journal-list"></div>
+                <button class="secondary-button" onclick="toggleJournal()">CLOSE JOURNAL</button>
+            </div>
+        </div>
+
+        <!-- CASE COMPLETE -->
+        <div id="case-complete" class="case-complete hidden">
+            <p id="complete-label" class="chapter">CASE 01</p>
+            <h2 id="complete-title">THE SILENT WITNESS</h2>
+            <h3>CASE COMPLETED</h3>
+            <p id="complete-text">All evidence has been collected.</p>
+            <p id="complete-teaser" class="red-text">THE MIRROR PROJECT IS NOT OVER.</p>
+            <button id="complete-continue" onclick="continueAfterCase()">CONTINUE STORY</button>
+            <button class="secondary-button" onclick="backToMainMenu()">BACK TO MAIN MENU</button>
+        </div>
+
+        <!-- MESSAGE -->
+        <div id="message" class="message hidden"></div>
+    </main>
+</body>
+</html>
